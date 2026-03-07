@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+		<title>Data Display</title>
+		<link rel="stylesheet" href="/css/get-all-prints.css" />
+		<script src="/js/get-all-prints.js" defer></script>
+	</head>
+
+	<body class="body-container">
+		<div>
+			<h1>Data from API</h1>
+		</div>
+
+		<form class="form-container" autocomplete="on">
+			<div class="form-labels">
+				<div>
+					<label>PAGE SIZE (Optional) : </label>
+				</div>
+				<div>
+					<label>DRAWING NAME (Optional) : </label>
+				</div>
+				<div>
+					<label>DIAMETER MIN (inches) : </label>
+				</div>
+				<div>
+					<label>DIAMETER MAX (inches): </label>
+				</div>
+				<div>
+					<label>FACE LENGTH MIN (inches): </label>
+				</div>
+				<div>
+					<label>FACE LENGTH MAX (inches): </label>
+				</div>
+			</div>
+
+			<div class="form-fields">
+				<div>
+					<input id="pageSize" type="text" name="pageSize" placeholder="Enter Page Size..." />
+				</div>
+				<div>
+					<input id="drawingName" type="text" name="drawingName" placeholder="Enter Drawing Name..." />
+				</div>
+				<div>
+					<input id="diameterMinValue" type="text" name="diameterMinValue" placeholder="Enter Diameter Min" required />
+				</div>
+				<div>
+					<input id="diameterMaxValue" type="text" name="diameterMaxValue" placeholder="Enter Diameter Max" required />
+				</div>
+				<div>
+					<input id="faceLengthMinValue" type="text" name="faceLengthMinValue" placeholder="Enter Face Length Max" required />
+				</div>
+				<div>
+					<input id="faceLengthMaxValue" type="text" name="faceLengthMaxValue" placeholder="Enter Face Length Min" required />
+				</div>
+			</div>
+		</form>
+		<div>
+			<button id="get-all-prints" type="button">Get All Prints</button>
+		</div>
+		<thead>
+			<tr>
+				<th onclick="sortTable(0)">ID</th>
+				<th onclick="sortTable(1)">PRINT NAME</th>
+				<th onclick="sortTable(2)">CUST</th>
+				<th onclick="sortTable(3)">OEM</th>
+				<th onclick="sortTable(4)">DIA</th>
+			</tr>
+		</thead>
+		<div class="table-output">
+			<table>
+				<thead>
+					<tr>
+						<th onclick="sortTable(0)">ID</th>
+						<th onclick="sortTable(1)">PRINT NAME</th>
+						<th onclick="sortTable(2)">CUST</th>
+						<th onclick="sortTable(3)">OEM</th>
+						<th onclick="sortTable(4)">DIA</th>
+						<th onclick="sortTable(5)">FACE LENGTH</th>
+						<th onclick="sortTable(6)">BEARING MIN</th>
+						<th onclick="sortTable(7)">BEARING MAX</th>
+
+						<th onclick="sortTable(11)">DATE CREATED</th>
+
+						<th onclick="sortTable(16)">REV NUM</th>
+						<th onclick="sortTable(17)">STEPS</th>
+
+						<th onclick="sortTable(19)">TYPE</th>
+						<th onclick="sortTable(20)">DMG PATH</th>
+						<th onclick="sortTable(21)">SCAN PATH</th>
+						<th onclick="sortTable(22)">PDF PATH</th>
+					</tr>
+				</thead>
+
+				<tbody id="results" class="results"></tbody>
+			</table>
+		</div>
+		<div class="get-all-prints-bottom">
+			<div id="paginationControls">
+				<button id="prevPage" type="button">Previous</button>
+				<span>
+					<div id="current-page">Page 1</div>
+				</span>
+				<span>
+					<div>&nbsp;of &nbsp;</div>
+				</span>
+				<span>
+					<div id="total-pages">Page 1</div>
+				</span>
+				<button id="nextPage" type="button">Next</button>
+			</div>
+
+			<div class="home">
+				<a href="admin-home.html">Home</a>
+			</div>
+		</div>
+	</body>
+</html>
