@@ -1,0 +1,62 @@
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Geolocation</title>
+
+		<title>Geolocation</title>
+	</head>
+	<body>
+		<!-- input form -->
+		<h1>Enter User NumberA and NumberB</h1>
+		<form id="number-form" class="form-numbers" method="post">
+			<label for="numberA">NumberA:</label>
+			<input type="number" id="numberA" name="numberA" required />
+
+			<label for="numberB">NumberB:</label>
+			<input type="number" id="numberB" name="numberB" required />
+
+			<div class="scott-button-submit">
+				<button type="submit">Submit</button>
+			</div>
+		</form>
+
+		<!-- Results -->
+		<div id="results"></div>
+
+		<!-- JavaScript -->
+		<script defer>
+			const formE1 = document.getElementById("number-form");
+
+			const resultsDiv = document.getElementById("results");
+
+			const multiply = (a, b) => a * b;
+
+			formE1.addEventListener("submit", (event) => {
+				// 1. Stop the page from refreshing
+				event.preventDefault();
+
+				// 2. Extract data from the form
+				const formData = new FormData(formE1);
+				const data = Object.fromEntries(formData);
+
+				// 3. Convert strings to numbers and calculate
+				const numA = parseFloat(data.numberA);
+				const numB = parseFloat(data.numberB);
+				const output = multiply(numA, numB);
+
+				// 4. Display the results
+				resultsDiv.innerHTML = `
+				                <p><strong>Number A:</strong> ${numA}</p>
+				                <p><strong>Number B:</strong> ${numB}</p>
+				                <p><strong>Result:</strong> ${output}</p>
+				            `;
+
+				console.log("Calculation complete:", { numA, numB, output });
+
+				// Note: submitUserRegistration is not defined in your snippet,
+				// so I've commented it out to prevent errors.
+				setTimeout(submitUserRegistration, 3000);
+			});
+		</script>
+	</body>
+</html>

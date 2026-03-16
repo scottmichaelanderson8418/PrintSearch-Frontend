@@ -34,16 +34,17 @@ async function submitUserRegistration() {
 		};
 
 		try {
-			// const loginPage = "http://127.0.0.1:5500";
-			// const apiBaseUrl = "http://127.0.0.1:8082";
-			const loginPage = "https://scottmichaelandersondev.com";
-			const apiBaseUrl = "https://printsearchapp.scottmichaelandersondev.com";
+			const loginPage = "http://127.0.0.1:5500";
+			const apiBaseUrl = "http://127.0.0.1:8082";
+			// const loginPage = "https://printsearchapp.scottmichaelandersondev.com";
+			// const apiBaseUrl = "";
 
 			const response = await fetch(`${apiBaseUrl}/api/register/user`, {
 				method: "POST",
 				headers: {
 					"Content-Type": "application/json",
 				},
+				//JSON.stringify(userObject) - this function converts the JavaScript userObject to a JSON userObject
 				body: JSON.stringify(userObject), // Removed the extra { userObject } wrapping
 			});
 

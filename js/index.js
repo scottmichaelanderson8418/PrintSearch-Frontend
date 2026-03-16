@@ -22,8 +22,12 @@ async function loginUser(event) {
 	const password = document.getElementById("password").value;
 
 	try {
+		// const loginPage = "http://printsearchapp.scottmichaelandersondev.com";
+		// const apiBaseUrl = "";
+
 		const loginPage = "http://127.0.0.1:5500";
-		const apiBaseUrl = "http://localhost:8082";
+		const apiBaseUrl = "http://127.0.0.1:8082";
+
 		const response = await fetch(`${apiBaseUrl}/api/authenticate`, {
 			method: "POST",
 			headers: {
@@ -61,4 +65,28 @@ async function loginUser(event) {
 		console.error("Login error: ", error);
 		alert("Login Failed: " + error.message);
 	}
+}
+
+async function storeUsernameandRole() {
+
+	try {
+		// const loginPage = "http://printsearchapp.scottmichaelandersondev.com";
+		// const apiBaseUrl = "";
+
+		const loginPage = "http://127.0.0.1:5500";
+		const apiBaseUrl = "http://127.0.0.1:8082";
+
+		const response = await fetch(`${apiBaseUrl}/api/authenticate`, {
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+			},
+			body: JSON.stringify({ username, password }),
+		});
+
+	const data = await response.json();
+
+	// Save to localStorage (it survives page changes)
+	localStorage.setItem("username", data.username);
+	localStorage.setItem("role", data.role);
 }

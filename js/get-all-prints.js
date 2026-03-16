@@ -20,6 +20,7 @@ function getDrawingName() {
 function getPageSize() {
 	pageSize = document.getElementById("pageSize").value;
 
+	//If pagesize does not equal null and does not equal 0 then return pageSize, else set pageSize to 50 and return pageSize;
 	if (pageSize != null && pageSize != 0) {
 		return pageSize;
 	} else {
@@ -28,6 +29,7 @@ function getPageSize() {
 		return pageSize;
 	}
 }
+
 function getDiameterMinValue() {
 	diameterMinValue = document.getElementById("diameterMinValue").value;
 	return diameterMinValue;
@@ -48,13 +50,14 @@ function getFaceLengthMaxValue() {
 }
 
 // Event listeners for pagination controls
+//If current page is greater than 1 then decrement current page and call getAllPrints method, else do nothing.
 document.getElementById("prevPage").addEventListener("click", () => {
 	if (currentPage > 1) {
 		currentPage--;
 		getAllPrints(currentPage);
 	}
 });
-
+//if current page is less than total pages then increment current page and call getAllPrints method, else do nothing.
 document.getElementById("nextPage").addEventListener("click", () => {
 	if (currentPage < totalPages) {
 		currentPage++;
@@ -66,7 +69,7 @@ document.getElementById("nextPage").addEventListener("click", () => {
 
 document.getElementById("get-all-prints").addEventListener("click", getAllPrints);
 
-//GET ALL PRINTS
+//GET ALL PRINTS-----------------------------------------
 async function getAllPrints() {
 	if (validateForm()) {
 		console.log("currentpage ==== " + currentPage);
@@ -102,9 +105,9 @@ async function getAllPrints() {
 		}
 
 		try {
-			// const apiBaseUrl = "http://127.0.0.1:8082";
+			const apiBaseUrl = "http://127.0.0.1:8082";
 
-			const apiBaseUrl = "https://printsearchapp.scottmichaelandersondev.com";
+			// const apiBaseUrl = "";
 
 			const response = await fetch(
 				`${apiBaseUrl}/api/pagination/${currentPage}/${pageSize}?sortField=diameterMinValue&drawingName=${drawingName}&diameterMinValue=${diameterMinValue}&diameterMaxValue=${diameterMaxValue}&faceLengthMinValue=${faceLengthMinValue}&faceLengthMaxValue=${faceLengthMaxValue}`,

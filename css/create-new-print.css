@@ -1,0 +1,105 @@
+/* General body styling */
+
+html {
+	font-size: 15px;
+}
+
+body {
+	margin: 0;
+	font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+	background: linear-gradient(to bottom right, #4a90e2, #357abd);
+	height: 200vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	/* margin-top: 15rem;
+	margin-bottom: 15rem; */
+}
+
+/* Container for the form */
+.form-container {
+	background-color: #f7f7f7;
+	padding: 30px 40px;
+	border-radius: 15px;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+	width: 400px;
+	max-width: 90%;
+}
+
+/* Form heading */
+.form-container h1 {
+	text-align: center;
+	color: #143f70;
+
+	padding: 15px;
+	border-radius: 10px;
+	margin-bottom: 25px;
+	font-size: 1.5rem;
+}
+
+/* Labels */
+.form-container label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: 500;
+	color: #1a1a1a;
+}
+
+/* Input fields */
+.form-container input {
+	width: 100%;
+	padding: 10px 12px;
+	margin-bottom: 15px;
+	border-radius: 8px;
+	border: 1px solid #ccc;
+	font-size: 1rem;
+	transition: all 0.2s ease-in-out;
+}
+
+/* Input focus effect */
+.form-container input:focus {
+	outline: none;
+	border-color: #4a90e2;
+	box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+}
+
+/* Buttons */
+.form-container button,
+.form-container .btn {
+	width: 100%;
+	padding: 12px;
+	margin-top: 10px;
+	border: none;
+	border-radius: 10px;
+	background-color: #6ca0f6;
+	color: white;
+	font-size: 1rem;
+	cursor: pointer;
+	box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+	transition: all 0.2s ease-in-out;
+}
+
+/* Button hover effect */
+.form-container button:hover,
+.form-container .btn:hover {
+	background-color: #357abd;
+	box-shadow: 0 7px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Optional smaller role select */
+.form-container select {
+	width: 100%;
+	padding: 10px 12px;
+	margin-bottom: 15px;
+	border-radius: 8px;
+	border: 1px solid #ccc;
+	font-size: 1rem;
+}
+
+/* Results div styling */
+#results {
+	margin-top: 20px;
+	font-weight: bold;
+	text-align: center;
+	color: #333;
+}
