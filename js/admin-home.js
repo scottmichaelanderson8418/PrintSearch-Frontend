@@ -1,6 +1,6 @@
 //button to redirect to webpage "get-all-prints"
-document.getElementById("get-all-prints").addEventListener("click", redirectToPage);
-function redirectToPage() {
+document.getElementById("get-all-prints").addEventListener("click", redirectToGetAllPrintsPage);
+function redirectToGetAllPrintsPage() {
 	window.location.href = "get-all-prints.html";
 }
 
@@ -12,51 +12,72 @@ function redirectToLoginPage() {
 
 //button to redirect to webpage "create-new-print"
 document.getElementById("create-new-print").addEventListener("click", redirectToPage);
+
 function redirectToPage() {
 	window.location.href = "create-new-print.html";
 }
 
-//Get username and role
-async function getUsernameAndRole() {
-	let email = document.getElementById("email").value;
-	let password = document.getElementById("password").value;
-	let role = document.getElementById("role").value;
+function getUsernameAndRole() {
+	const username = localStorage.getItem("usernameLoggedIn");
+	if (username) {
+		console.log("username is found", username);
+		document.getElementById("usernameAdminHome").innerText = username;
+	} else {
+		console.log("No username found in storage.");
+	}
 
-	let userObject = {
-		username: email, // Removed template literals here
-		password: password, // Removed template literals here
-		role: role, // Removed template literals here
-	};
-
-	try {
-		const loginPage = "http://127.0.0.1:5500";
-		const apiBaseUrl = "http://127.0.0.1:8082";
-		// const loginPage = "https://printsearchapp.scottmichaelandersondev.com";
-		// const apiBaseUrl = "";
-
-		const response = await fetch(`${apiBaseUrl}/api/register/user`, {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-			},
-			body: JSON.stringify(userObject), // Removed the extra { userObject } wrapping
-		});
-
-		//convert raw response into usable JavaScript Object
-		const data = await response.json();
-
-		//Destructure the properties you need
-		const { username, role } = data;
-
-		//Use the data (Example: displaying the username)
-		document.getElementById("userLoggedIn").innerText = `${username} (${role})`;
-
-		console.log("username and role are retrieved from database");
-	} catch (error) {
-		console.error("Error:", error);
-		document.getElementById("results").innerText = "Username and Role fetch failed " + error.message;
+	const role = localStorage.getItem("usernameRole");
+	if (role) {
+		console.log("role is found", role);
+		document.getElementById("usernameRole").innerText = role;
+	} else {
+		console.log("No username found in storage.");
 	}
 }
+
+getUsernameAndRole();
+
+// //Get username and role
+// async function getUsernameAndRole() {
+// 	let email = document.getElementById("email").value;
+// 	let password = document.getElementById("password").value;
+// 	let role = document.getElementById("role").value;
+
+// 	let userObject = {
+// 		username: email, // Removed template literals here
+// 		password: password, // Removed template literals here
+// 		role: role, // Removed template literals here
+// 	};
+
+// 	try {
+// 		const loginPage = "http://127.0.0.1:5500";
+// 		const apiBaseUrl = "http://127.0.0.1:8082";
+// 		// const loginPage = "https://printsearchapp.scottmichaelandersondev.com";
+// 		// const apiBaseUrl = "";
+
+// 		const response = await fetch(`${apiBaseUrl}/api/register/user`, {
+// 			method: "POST",
+// 			headers: {
+// 				"Content-Type": "application/json",
+// 			},
+// 			body: JSON.stringify(userObject), // Removed the extra { userObject } wrapping
+// 		});
+
+// 		//convert raw response into usable JavaScript Object
+// 		const data = await response.json();
+
+// 		//Destructure the properties you need
+// 		const { username, role } = data;
+
+// 		//Use the data (Example: displaying the username)
+// 		document.getElementById("userLoggedIn").innerText = `${username} (${role})`;
+
+// 		console.log("username and role are retrieved from database");
+// 	} catch (error) {
+// 		console.error("Error:", error);
+// 		document.getElementById("results").innerText = "Username and Role fetch failed " + error.message;
+// 	}
+// }
 
 //Create New Print--------------------------------------------------------------------
 async function createNewPrint() {

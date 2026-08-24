@@ -9,7 +9,6 @@ formE1.addEventListener("submit", (event) => {
 
 	// 2. Define your defaults
 	const defaults = {
-		id: "0",
 		customer_pin: "N/A",
 		customer_revision: "N/A",
 		date: "N/A",
@@ -86,6 +85,7 @@ formE1.addEventListener("submit", (event) => {
 	// Optional: Pass the cleaned data to your submission function
 	setTimeout(() => submitCreateNewPrintForm(data), 3000);
 });
+
 async function submitCreateNewPrintForm(data) {
 	console.log("--- submit button clicked to create new print ---");
 

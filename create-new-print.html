@@ -1,112 +1,115 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Create New Print</title>
-		<link rel="stylesheet" href="/css/create-new-print.css" />
-		<script src="/js/create-new-print.js" defer></script>
-		<!-- <script src="/js/admin-home.js" defer></script> -->
-	</head>
 
-	<body>
-		<div class="form-container">
-			<h1>Enter Print Details</h1>
-			<form id="create-new-print-form" class="create-new-print-form" method="post">
-				<label for="drawing_name">Print Name:</label>
-				<input type="text" id="drawing_name" name="drawing_name" />
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Create New Print</title>
+	<link rel="stylesheet" href="/css/create-new-print.css" />
+	<script src="/js/create-new-print.js" defer></script>
+	<!-- <script src="/js/admin-home.js" defer></script> -->
+</head>
 
-				<label for="customer">CUST:</label>
-				<input type="text" id="customer" name="customer" />
+<body>
+	<div class="form-container">
+		<h1>Enter Print Details</h1>
+		<form id="create-print" class="create-new-print-form" method="post">
+			<label for="drawing_name">Print Name:</label>
+			<input type="text" id="drawing_name" name="drawing_name" />
 
-				<label for="oem">OEM:</label>
-				<input type="text" id="oem" name="oem" />
+			<label for="customer">CUST:</label>
+			<input type="text" id="customer" name="customer" />
 
-				<label for="diameter_high">DIA:</label>
-				<input type="text" id="diameter_high" name="diameter_high" />
+			<label for="oem">OEM:</label>
+			<input type="text" id="oem" name="oem" />
 
-				<label for="face_length_high">FACE LENGTH:</label>
-				<input type="text" id="face_length_high" name="face_length_high" />
+			<label for="diameter_low">DIAMETER LOW:</label>
+			<input type="text" id="diameter_low" name="diameter_low" />
 
-				<label for="bearing_min">BEARING MIN:</label>
-				<input type="text" id="bearing_min" name="bearing_min" />
+			<label for="diameter_high">DIAMETER HIGH:</label>
+			<input type="text" id="diameter_high" name="diameter_high" />
 
-				<label for="bearing_max">BEARING MAX:</label>
-				<input type="text" id="bearing_max" name="bearing_max" />
+			<label for="face_length_low">FACE LENGTH LOW:</label>
+			<input type="text" id="face_length_low" name="face_length_low" />
 
-				<label for="date_created">DATE CREATED:</label>
-				<input type="text" id="date_created" name="date_created" />
+			<label for="face_length_high">FACE LENGTH HIGH:</label>
+			<input type="text" id="face_length_high" name="face_length_high" />
 
-				<label for="rev_number">REV NUM:</label>
-				<input type="text" id="rev_number" name="rev_number" />
+			<label for="bearing_min">BEARING MIN:</label>
+			<input type="text" id="bearing_min" name="bearing_min" />
 
-				<label for="steps">STEPS:</label>
-				<input type="text" id="steps" name="steps" />
+			<label for="bearing_max">BEARING MAX:</label>
+			<input type="text" id="bearing_max" name="bearing_max" />
 
-				<label for="type">TYPE:</label>
-				<input type="text" id="type" name="type" />
+			<label for="date_created">DATE CREATED:</label>
+			<input type="text" id="date_created" name="date_created" />
 
-				<hr />
+			<label for="rev_number">REV NUM:</label>
+			<input type="text" id="rev_number" name="rev_number" />
 
-				<!-- <label for="id">ID:</label>
+			<label for="steps">STEPS:</label>
+			<input type="text" id="steps" name="steps" />
+
+			<label for="type">TYPE:</label>
+			<input type="text" id="type" name="type" />
+
+			<hr />
+
+			<!-- <label for="id">ID:</label>
 				<input type="text" id="id" name="id"  /> -->
 
-				<label for="customer_pin">CUSTOMER PIN:</label>
-				<input type="text" id="customer_pin" name="customer_pin" />
+			<label for="customer_pin">CUSTOMER PIN:</label>
+			<input type="text" id="customer_pin" name="customer_pin" />
 
-				<label for="customer_revision">CUSTOMER REVISION:</label>
-				<input type="text" id="customer_revision" name="customer_revision" />
+			<label for="customer_revision">CUSTOMER REVISION:</label>
+			<input type="text" id="customer_revision" name="customer_revision" />
 
-				<label for="date">DATE:</label>
-				<input type="text" id="date" name="date" />
+			<label for="date">DATE:</label>
+			<input type="text" id="date" name="date" />
 
-				<label for="diameter_low">DIAMETER LOW:</label>
-				<input type="text" id="diameter_low" name="diameter_low" />
 
-				<label for="face_length_low">FACE LENGTH LOW:</label>
-				<input type="text" id="face_length_low" name="face_length_low" />
+			<label for="new_base_price">NEW BASE PRICE:</label>
+			<input type="text" id="new_base_price" name="new_base_price" />
 
-				<label for="new_base_price">NEW BASE PRICE:</label>
-				<input type="text" id="new_base_price" name="new_base_price" />
+			<label for="originating_customer">ORIGINATING CUSTOMER:</label>
+			<input type="text" id="originating_customer" name="originating_customer" />
 
-				<label for="originating_customer">ORIGINATING CUSTOMER:</label>
-				<input type="text" id="originating_customer" name="originating_customer" />
+			<label for="part_no">PART NO:</label>
+			<input type="text" id="part_no" name="part_no" />
 
-				<label for="part_no">PART NO:</label>
-				<input type="text" id="part_no" name="part_no" />
+			<label for="prev_part_no">PREV PART NO:</label>
+			<input type="text" id="prev_part_no" name="prev_part_no" />
 
-				<label for="prev_part_no">PREV PART NO:</label>
-				<input type="text" id="prev_part_no" name="prev_part_no" />
+			<label for="product_code">PRODUCT CODE:</label>
+			<input type="text" id="product_code" name="product_code" />
 
-				<label for="product_code">PRODUCT CODE:</label>
-				<input type="text" id="product_code" name="product_code" />
+			<label for="subcontractor">SUBCONTRACTOR:</label>
+			<input type="text" id="subcontractor" name="subcontractor" />
 
-				<label for="subcontractor">SUBCONTRACTOR:</label>
-				<input type="text" id="subcontractor" name="subcontractor" />
+			<hr />
 
-				<hr />
+			<label for="dmg_drawing_path">DMG DRAWING PATH:</label>
+			<input type="text" id="dmg_drawing_path" name="dmg_drawing_path" />
 
-				<label for="dmg_drawing_path">DMG DRAWING PATH:</label>
-				<input type="text" id="dmg_drawing_path" name="dmg_drawing_path" />
+			<label for="pdf_path">PDF PATH:</label>
+			<input type="text" id="pdf_path" name="pdf_path" />
 
-				<label for="pdf_path">PDF PATH:</label>
-				<input type="text" id="pdf_path" name="pdf_path" />
+			<label for="scanned_path">SCANNED PATH:</label>
+			<input type="text" id="scanned_path" name="scanned_path" />
 
-				<label for="scanned_path">SCANNED PATH:</label>
-				<input type="text" id="scanned_path" name="scanned_path" />
+			<label for="xlsm_path">XLSM PATH:</label>
+			<input type="text" id="xlsm_path" name="xlsm_path" />
 
-				<label for="xlsm_path">XLSM PATH:</label>
-				<input type="text" id="xlsm_path" name="xlsm_path" />
+			<label for="xlsx_path">XLSX PATH:</label>
+			<input type="text" id="xlsx_path" name="xlsx_path" />
 
-				<label for="xlsx_path">XLSX PATH:</label>
-				<input type="text" id="xlsx_path" name="xlsx_path" />
+			<div class="scott-button-submit">
+				<button type="submit">Submit</button>
+			</div>
+		</form>
+	</div>
 
-				<div class="scott-button-submit">
-					<button type="submit">Submit</button>
-				</div>
-			</form>
-		</div>
+	<div id="results"></div>
+</body>
 
-		<div id="results"></div>
-	</body>
 </html>

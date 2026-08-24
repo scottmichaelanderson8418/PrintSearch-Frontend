@@ -199,3 +199,16 @@ div.get-all-prints-bottom {
 	justify-content: center;
 	width: auto;
 }
+
+/* Tablet Devices (600px to 900px) */
+@media screen and (min-width: 600px) {
+	body {
+		padding: 2rem;
+	}
+
+	form.form-container {
+		flex-direction: row; /* Side-by-side on larger screens */
+		padding: 3rem;
+		width: 70%;
+	}
+}

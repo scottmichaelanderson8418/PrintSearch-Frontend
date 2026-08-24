@@ -1,38 +1,47 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<title>Admin Index</title>
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-		<link rel="stylesheet" href="/css/admin-home.css" />
-		<script src="/js/admin-home.js" defer></script>
+	<title>Admin Index</title>
 
+	<link rel="stylesheet" href="/css/admin-home.css" />
+	<script src="/js/admin-home.js" defer></script>
 
-	<body>
-		<div class="container">
-			<div>
-				<h1>Task Manager API</h1>
-				<h2>ADMIN Index Menu</h2>
+<body>
+	<div class="container">
+		<div>
+			<h1>Task Manager API</h1>
+			<h2>ADMIN Index Menu</h2>
 
-				<h3 class="scott-label">Username logged in:&nbsp;</h3>
-				<h3 id="userLoggedIn">username</h3>
-			</div>
-
-	
-			<div>
-				<button id="create-new-print">Create New Print</button>
-			</div>
-
-			<div>
-				<button id="get-all-prints">Get All Prints</button>
-			</div>
-			<div>
-				<button id="login-page">Login Page</button>
-			</div>
-
-			<div id="results"></div>
+			<h3 class="usernameLoggedIn">Username Logged In:&nbsp;</h3>
+			<h3 id="usernameAdminHome" style="color:rgb(104, 243, 116)">username</h3>
+			<br>
+			<h3 class="usernameRoleSection">Username Role:&nbsp;</h3>
+			<h3 id="usernameRole" style="color: rgb(104, 243, 116)">role</h3>
 		</div>
-	</body>
+
+		<div>
+			<button id="create-new-print">Create New Print</button>
+		</div>
+
+		<div>
+			<button id="get-all-prints">Get All Prints</button>
+		</div>
+
+		<div>
+			<button id="login-page">Login Page</button>
+		</div>
+
+		<div id="results"></div>
+	</div>
+
+	<script defer>
+		console.log('You are on the admin home page');
+	</script>
+
+</body>
+
 </html>

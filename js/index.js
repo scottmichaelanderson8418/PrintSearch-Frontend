@@ -16,7 +16,10 @@ document.getElementById("loginForm").addEventListener("submit", loginUser);
 // Function to handle login
 async function loginUser(event) {
 	event.preventDefault(); // Prevent default form submission
+
 	console.log("submit button clicked");
+
+	// localStorage.setItem("authToken", token);
 
 	const username = document.getElementById("username").value;
 	const password = document.getElementById("password").value;
@@ -67,26 +70,41 @@ async function loginUser(event) {
 	}
 }
 
-async function storeUsernameandRole() {
+// async function storeUsernameandRole() {
+// 	try {
+// 		// const loginPage = "http://printsearchapp.scottmichaelandersondev.com";
+// 		// const apiBaseUrl = "";
 
-	try {
-		// const loginPage = "http://printsearchapp.scottmichaelandersondev.com";
-		// const apiBaseUrl = "";
+// 		const loginPage = "http://127.0.0.1:5500";
+// 		const apiBaseUrl = "http://127.0.0.1:8082";
 
-		const loginPage = "http://127.0.0.1:5500";
-		const apiBaseUrl = "http://127.0.0.1:8082";
+// 		const response = await fetch(`${apiBaseUrl}/api/authenticate`, {
+// 			method: "POST",
+// 			headers: {
+// 				"Content-Type": "application/json",
+// 			},
+// 			body: JSON.stringify({ username, password }),
+// 		});
 
-		const response = await fetch(`${apiBaseUrl}/api/authenticate`, {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-			},
-			body: JSON.stringify({ username, password }),
-		});
+// 		const data = await response.json();
 
-	const data = await response.json();
+// 		// Save to localStorage (it survives page changes)
+// 		localStorage.setItem("username", data.username);
+// 		localStorage.setItem("role", data.role);
+// 	} catch (error) {
+// 		console.error("Login error: ", error);
+// 		alert("Login Failed: " + error.message);
+// 	}
+// }
 
-	// Save to localStorage (it survives page changes)
-	localStorage.setItem("username", data.username);
-	localStorage.setItem("role", data.role);
-}
+// const togglePassword = document.querySelector("#togglePassword");
+// const password = document.querySelector("#password");
+
+// togglePassword.addEventListener("click", function (e) {
+// 	// Toggle the type attribute
+// 	const type = password.getAttribute("type") === "password" ? "text" : "password";
+// 	password.setAttribute("type", type);
+
+// 	// Optional: Toggle the emoji/icon
+// 	this.textContent = type === "password" ? "👁️" : "🙈";
+// });
